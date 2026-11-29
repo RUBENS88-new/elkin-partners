@@ -146,6 +146,18 @@ td{padding:.45rem .4rem;border-bottom:1px solid var(--line);text-align:right;whi
 td:first-child{white-space:normal}
 td.gain{color:var(--needle);font-weight:600}
 @media (max-width:820px){.price-grid{grid-template-columns:1fr}}
+tr.promo td{background:#fff1d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) tr.promo td{background:#3a2c12}}
+:root[data-theme="dark"] tr.promo td{background:#3a2c12}
+td s{color:var(--muted);font-weight:400}
+
+/* акция */
+.promo-band{background:var(--paper);border-bottom:1px solid var(--line)}
+.promo-band h2 em{font-style:normal;color:var(--berry)}
+.promo-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,4vw,3rem);align-items:start}
+.promo-list{margin:0;padding-left:1.1rem;display:grid;gap:.5rem}
+@media (max-width:820px){.promo-grid{grid-template-columns:1fr}}
+@media (max-width:560px){#promo td s,#price tr.promo td s{display:block;font-size:.8em}#promo td,#promo th{padding-inline:.25rem}#promo table{font-size:.88rem}}
 
 /* условия */
 .terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2.5rem}
@@ -182,7 +194,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   <div class="wrap">
     <a class="brand" href="#start">Господин Ёлкин · партнёрам</a>
     <nav class="nav" aria-label="Разделы">
-      <a href="#income">Заработок</a><a href="#steps">Как начать</a><a href="#order">Заявка</a><a href="#trees">Ассортимент</a>
+      <a href="#promo">Акция</a><a href="#income">Заработок</a><a href="#steps">Как начать</a><a href="#order">Заявка</a><a href="#trees">Ассортимент</a>
       <a href="#price">Прайс</a><a href="#terms">Условия</a><a href="#faq">Вопросы</a>
     </nav>
     <a class="btn small" href="https://t.me/elki_drop_bot" target="_blank" rel="noopener">Стать партнёром</a>
@@ -204,6 +216,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
     <div class="hero-photo">
       <img src="img/nordmann-2.jpg" alt="Пихта Нордмана в гостиной, украшенная игрушками">
       <div class="hero-tag" id="heroTag">Ель 1,5–2 м<b>1 490 ₽ вам</b>с одного дерева по рекомендованной цене</div>
+    </div>
+  </div>
+</section>
+
+<section class="band promo-band" id="promo">
+  <div class="wrap stack" style="gap:2rem">
+    <div class="stack">
+      <span class="eyebrow" style="color:var(--berry)">Акция «Мощный старт»</span>
+      <h2>Пихта Нордмана дешевле, <em>пока есть акционные деревья</em></h2>
+      <p class="lead">На шесть ростовок Нордмана цена для партнёра снижена. Рекомендованная розница почти не изменилась, поэтому вся разница остаётся вам: на ходовых 1,25–1,75 м выходит 4–5 тысяч с дерева вместо одной-двух.</p>
+    </div>
+    <div class="promo-grid">
+      <div class="tbl"><table><thead><tr><th>Нордман</th><th>Розница</th><th>Для партнёра</th><th>Ваша прибыль</th></tr></thead><tbody id="promoRows"></tbody></table></div>
+      <ul class="promo-list">
+        <li>Без срока: акция идёт, пока на складе есть акционные деревья. Сколько осталось по каждой ростовке, пишем в закреплённом посте <a href="https://t.me/new_year_tree_business" target="_blank" rel="noopener">канала партнёров</a>.</li>
+        <li>Когда ростовка закончится, объявим в канале, и на неё вернётся обычная цена.</li>
+        <li>Цену покупателю назначаете вы, нижней границы нет.</li>
+        <li>Ретробонус по акционным заказам считается от акционной цены для партнёра.</li>
+        <li>Остальное как обычно: доставка с подъёмом и установкой, замена до 30 декабря, при оплате без наличных — 7%.</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -374,7 +406,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   <div class="wrap stack" style="gap:2rem">
     <div class="price-head">
       <div class="stack"><span class="eyebrow">Прайс 2026</span><h2>Цены для партнёра</h2></div>
-      <div class="price-tools"><span class="status" id="priceStatus">Прайс от 17.11.2026</span><button class="btn small" type="button" id="copyPrice">Скопировать прайс</button></div>
+      <div class="price-tools"><span class="status" id="priceStatus">Прайс от 29.11.2026</span><button class="btn small" type="button" id="copyPrice">Скопировать прайс</button></div>
     </div>
     <div class="price-grid" id="priceGrid"></div>
     <textarea id="priceText" readonly hidden aria-label="Прайс текстом"></textarea>
@@ -391,7 +423,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
       <div class="term"><dt>Оплата покупателем</dt><dd>Наличными при доставке. Если без наличных никак (картой, переводом, фирма по счёту) — из вашего дохода удерживается 7% от суммы заказа.</dd></div>
       <div class="term"><dt>Выплаты</dt><dd>Раз в три дня за выполненные заказы.</dd></div>
       <div class="term"><dt>Ретробонус</dt><dd>По итогам сезона, от суммы ваших заказов по цене для партнёра:
-        <ul class="bonus"><li><span>от 100 000 ₽</span><span>5 000 ₽</span></li><li><span>от 200 000 ₽</span><span>12 000 ₽</span></li><li><span>от 500 000 ₽</span><span>40 000 ₽</span></li><li><span>от 700 000 ₽</span><span>60 000 ₽</span></li><li><span>от 1 000 000 ₽</span><span>100 000 ₽</span></li></ul></dd></div>
+        <ul class="bonus"><li><span>от 100 000 ₽</span><span>5 000 ₽</span></li><li><span>от 200 000 ₽</span><span>12 000 ₽</span></li><li><span>от 500 000 ₽</span><span>40 000 ₽</span></li><li><span>от 700 000 ₽</span><span>60 000 ₽</span></li><li><span>от 1 000 000 ₽</span><span>100 000 ₽</span></li></ul>
+        Заказы по акции «Мощный старт» засчитываются по акционной цене.</dd></div>
       <div class="term"><dt>Когда привезём</dt><dd>Заказ до 18:00 — доставка на следующий день. Перед выездом звоним покупателю. Последний день доставки — 30 декабря.</dd></div>
       <div class="term"><dt>Самовывоз</dt><dd>С 5 декабря — из нашего павильона на Хлебозаводе №9 (Москва, Новодмитровская ул., 1). Покупатель называет ваше имя, а вы пишете нам, что он купил, с вашим промокодом — тогда заказ засчитаем вам.</dd></div>
       <div class="term"><dt>Доставка</dt><dd>С деревом внутри МКАД и КАД — бесплатно, с подъёмом и установкой в подставку. Без дерева — 500 ₽. За МКАД и КАД — 50 ₽ за километр от ближайшего съезда.</dd></div>
@@ -455,11 +488,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 <script>
 // Прайс: живьём из гугл-таблицы (лист «Цены»), если она открыта по ссылке; иначе — снимок ниже.
 const SHEET = "1CEpUHxBqvD-5drnKz7D3gUt06oaa21UNaLsvZgdR73o";
-const SNAPSHOT_DATE = "17.11.2026";
+const SNAPSHOT_DATE = "29.11.2026";
 const SNAPSHOT = [
  ["Русская ель",[["1–1,5 м",3490,2500],["1,5–2 м",4490,3000],["2–2,5 м",5490,3500],["2,5–3 м",8990,5000],["3–3,5 м",14990,10000],["3,5–4 м",19990,15000]]],
  ["Русская сосна",[["1–1,5 м",3490,2500],["1,5–2 м",4490,3000],["2–2,5 м",5490,3500],["2,5–3 м",9490,6000],["3–3,5 м",15990,11000],["3,5–4 м",21990,17000]]],
- ["Пихта Нордмана (датская)",[["1–1,25 м",8990,8000],["1,25–1,5 м",10690,9500],["1,5–1,75 м",13990,12000],["1,75–2 м",18990,16500],["2–2,25 м",23990,21000],["2,25–2,5 м",31990,28000],["2,5–3 м",44990,40000]]],
+ ["Пихта Нордмана (датская) — АКЦИЯ «Мощный старт», пока есть акционные деревья",[["1–1,25 м",8990,8000],["1,25–1,5 м · АКЦИЯ, было 9 500 ₽",10690,6290],["1,5–1,75 м · АКЦИЯ, было 12 000 ₽",12990,7790],["1,75–2 м · АКЦИЯ, было 16 500 ₽",18990,13490],["2–2,25 м · АКЦИЯ, было 21 000 ₽",23990,17900],["2,25–2,5 м · АКЦИЯ, было 28 000 ₽",31990,23990],["2,5–3 м · АКЦИЯ, было 40 000 ₽",47880,34990]]],
  ["Пихта Фразера",[["1–1,25 м",10990,9500],["1,25–1,5 м",12490,10500],["1,5–1,75 м",14990,12500],["1,75–2 м",19990,17000],["2–2,25 м",25990,22000],["2,25–2,5 м",32990,28000]]],
  ["Ель Коника",[["Коника 40–60 см в горшке",3990,3000]]],
  ["Подставки",[["Подставка обычная",990,600],["Подставка для высоких деревьев",3990,3000]]],
@@ -499,12 +532,21 @@ function renderPrice(){
   const grid=document.getElementById("priceGrid"); grid.innerHTML="";
   for(const [group,items] of PRICE){
     const b=document.createElement("div"); b.className="price-block";
-    const rows=items.map(([n,r,p])=>`<tr><td>${n}</td><td>${fmt(r)}</td><td>${fmt(p)}</td><td class="gain">${fmt(r-p)}</td></tr>`).join("");
-    b.innerHTML=`<h3>${group}</h3><div class="tbl"><table><thead><tr><th>Позиция</th><th>Розница</th><th>Для партнёра</th><th>Ваша прибыль</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    const rows=items.map(([n,r,p])=>{ const pr=promoOf(n);
+      return pr ? `<tr class="promo"><td>${pr.name} · акция</td><td>${fmt(r)}</td><td>${fmt(p)} <s>${fmt(pr.was)}</s></td><td class="gain">${fmt(r-p)}</td></tr>`
+                : `<tr><td>${n}</td><td>${fmt(r)}</td><td>${fmt(p)}</td><td class="gain">${fmt(r-p)}</td></tr>`; }).join("");
+    b.innerHTML=`<h3>${group.replace(/ — АКЦИЯ.*/,"")}</h3><div class="tbl"><table><thead><tr><th>Позиция</th><th>Розница</th><th>Для партнёра</th><th>Ваша прибыль</th></tr></thead><tbody>${rows}</tbody></table></div>`;
     grid.appendChild(b);
   }
 }
-function calcItems(){ return PRICE.filter(([g])=>!/^Утилизация/.test(g)).flatMap(([g,items])=>items.map(([n,r,p])=>({label:/^(Русская|Пихта|Ель)/.test(g)&&!/Коника/.test(n)?`${g.replace(/ \(.*\)/,"")}, ${n}`:n,r,p}))); }
+function promoOf(n){ const m=/^(.*?)\s*·\s*АКЦИЯ(?:,\s*было\s*([\d\s]+)₽)?/i.exec(n); return m?{name:m[1],was:num(m[2]||"")}:null; }
+function renderPromo(){
+  const rows=PRICE.flatMap(([g,items])=>items).filter(([n])=>promoOf(n));
+  const box=document.getElementById("promo"); box.hidden=!rows.length;
+  document.getElementById("promoRows").innerHTML=rows.map(([n,r,p])=>{const pr=promoOf(n);
+    return `<tr><td>${pr.name}</td><td>${fmt(r)}</td><td>${fmt(p)}${pr.was?` <s>${fmt(pr.was)}</s>`:""}</td><td class="gain">${fmt(r-p)}</td></tr>`;}).join("");
+}
+function calcItems(){ return PRICE.filter(([g])=>!/^Утилизация/.test(g)).flatMap(([g,items])=>items.map(([n,r,p])=>({label:(/^(Русская|Пихта|Ель)/.test(g)&&!/Коника/.test(n)?`${g.replace(/ \(.*$/,"")}, ${promoOf(n)?promoOf(n).name+" (акция)":n}`:n),r,p}))); }
 function fillSelect(){
   const sel=document.getElementById("cItem"); const prev=sel.value; const items=calcItems();
   sel.innerHTML=items.map((it,i)=>`<option value="${i}">${it.label}</option>`).join("");
@@ -551,7 +593,7 @@ document.getElementById("copyPrice").addEventListener("click",async e=>{
   try{ await navigator.clipboard.writeText(text); btn.textContent="Скопировано"; setTimeout(()=>btn.textContent="Скопировать прайс",2000); }
   catch(_){ ta.value=text; ta.hidden=false; ta.focus(); ta.select(); btn.textContent="Выделено — нажмите Ctrl+C"; }
 });
-function boot(){ renderPrice(); fillSelect(); calc(); }
+function boot(){ renderPrice(); renderPromo(); fillSelect(); calc(); }
 boot();
 
 (async()=>{
